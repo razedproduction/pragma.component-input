@@ -1,0 +1,27 @@
+# Workspace layers. A crate may depend only on crates of a strictly lower layer.
+# Exceptions go into [allow], each with an entry in DECISIONS.md.
+# Checked by: python tools/audit_workspace.py .
+
+# Other workspaces of this repository, audited with this one (DECISIONS.md #9): their crates
+# get layers here, their `[workspace.lints]` must equal the main workspace's.
+extra_workspaces = ["platform"]
+
+# Crates where unsafe is allowed. Empty: keyboard and mouse state need none. A gamepad backend
+# crate may join at M2 only through a DECISIONS.md entry (DECISIONS.md #6, #8).
+unsafe_allowed = []
+
+[crates]
+pragma_input_core     = 0   # events, keys, per-frame state, shortcuts
+pragma_input_gamepad  = 1   # gamepad backends (M2, DECISIONS #6); not created yet
+pragma_input_actions  = 1   # action maps (M3, DECISIONS #7); not created yet
+pragma_input_platform = 1   # pragma_platform events into input (platform/ workspace, DECISIONS #9)
+pragma_input          = 2   # the facade
+
+[allow]
+
+# The `unsafe` budget: the exact number of occurrences of the keyword in a file's code and the
+# decisions that allowed them. Growth only with a new entry in DECISIONS.md.
+[unsafe_budget]
+
+# Deliberately accepted exceptions to the "no C/C++" rule.
+[purity.accepted]

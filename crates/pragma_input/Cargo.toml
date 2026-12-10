@@ -1,0 +1,24 @@
+[package]
+name = "pragma_input"
+description = "The pure-Rust input layer of the pragma engine: keyboard and mouse state from events, shortcuts; deterministic and replayable"
+readme = "README.md"
+documentation = "https://docs.rs/pragma_input"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+# The `platform` feature of DECISIONS #3 waits for a published pragma.component-platform; until
+# then the conversion is the `pragma_input_platform` crate in `platform/` (DECISIONS #9).
+[dependencies]
+pragma_input_core = { workspace = true }
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true

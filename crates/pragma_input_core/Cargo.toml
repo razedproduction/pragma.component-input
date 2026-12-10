@@ -1,0 +1,23 @@
+[package]
+name = "pragma_input_core"
+description = "The core of the pragma input layer: input events, per-frame keyboard and mouse state, shortcuts"
+readme = "README.md"
+documentation = "https://docs.rs/pragma_input_core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+# No dependencies: the core does not depend on the windowing stack (DECISIONS #3, #9).
+[dependencies]
+
+[dev-dependencies]
+proptest = { workspace = true }
+allocation-counter = { workspace = true }
+
+[lints]
+workspace = true

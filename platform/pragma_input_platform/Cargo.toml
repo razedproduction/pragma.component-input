@@ -1,0 +1,26 @@
+[package]
+name = "pragma_input_platform"
+description = "pragma_platform events into pragma_input: the conversion and `apply_platform_event`"
+readme = "README.md"
+documentation = "https://docs.rs/pragma_input_platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+# Git dependencies: not publishable until pragma.component-platform is (DECISIONS #9).
+publish = false
+
+[dependencies]
+pragma_input_core = { workspace = true }
+pragma_platform_core = { workspace = true }
+
+[dev-dependencies]
+pragma_platform_test = { workspace = true }
+allocation-counter = { workspace = true }
+
+[lints]
+workspace = true

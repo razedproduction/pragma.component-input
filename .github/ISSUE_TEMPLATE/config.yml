@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Design documents
+    url: https://github.com/razedproduction/pragma.component-input/blob/main/docs/architecture.md
+    about: The event model, frame semantics and the platform conversion.
