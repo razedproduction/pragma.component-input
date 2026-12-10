@@ -95,7 +95,7 @@ jobs:
     steps:
       - name: no token, skipped
         if: env.PLATFORM_TOKEN == ''
-        run: echo "::notice::PRAGMA_READ_TOKEN is not set; the platform bridge is not built (DECISIONS #9)"
+        run: 'echo "::notice::PRAGMA_READ_TOKEN is not set; the platform bridge is not built (DECISIONS #9)"'
       # No persisted GITHUB_TOKEN header: it would be sent to the other repository instead of
       # the token below.
       - uses: actions/checkout@v4
