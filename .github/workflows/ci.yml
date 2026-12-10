@@ -1,0 +1,143 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+  RUSTDOCFLAGS: -D warnings
+
+jobs:
+  # The main workspace: no git dependency, no token needed (DECISIONS #9).
+  check:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show # installs the toolchain pinned in rust-toolchain.toml
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      # rustfmt directly: `cargo fmt` would resolve the platform workspace's git dependency.
+      - name: rustfmt (platform workspace)
+        shell: bash
+        run: find platform -name '*.rs' -not -path '*/target/*' -print0 | xargs -0 rustfmt --check --edition 2024
+      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - run: cargo test --workspace --all-features
+      - run: cargo doc --workspace --no-deps --all-features
+
+  msrv:
+    name: MSRV (1.88)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.88 --profile minimal
+      - uses: Swatinem/rust-cache@v2
+      # Tests and doctests too, not only the library: they use more of the language.
+      - run: cargo +1.88 test --workspace --all-features --all-targets
+      - run: cargo +1.88 test --workspace --all-features --doc
+
+  deny:
+    name: cargo-deny
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  audit:
+    name: Purity, layers & unsafe budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: rustup show
+      # Without the token the platform workspace's metadata cannot resolve: its purity check is a
+      # warning here and runs strictly in the `platform` job (DECISIONS #9).
+      - name: audit
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git show "${{ github.event.pull_request.base.sha }}:layers.toml" > "$RUNNER_TEMP/base-layers.toml" 2>/dev/null || : > "$RUNNER_TEMP/base-layers.toml"
+            python tools/audit_workspace.py . "--unsafe-baseline=$RUNNER_TEMP/base-layers.toml"
+          else
+            python tools/audit_workspace.py .
+          fi
+
+  # The platform bridge (platform/ workspace): its git dependency on the private
+  # pragma.component-platform resolves only with the read-only token secret
+  # PRAGMA_PLATFORM_TOKEN (DECISIONS #9). Without it (forks, a repository without the secret)
+  # every step is skipped and the job passes with a notice.
+  platform:
+    name: platform bridge (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PLATFORM_TOKEN: ${{ secrets.PRAGMA_PLATFORM_TOKEN }}
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: no token, skipped
+        if: env.PLATFORM_TOKEN == ''
+        run: echo "::notice::PRAGMA_PLATFORM_TOKEN is not set; the platform bridge is not built (DECISIONS #9)"
+      # No persisted GITHUB_TOKEN header: it would be sent to the other repository instead of
+      # the token below.
+      - uses: actions/checkout@v4
+        if: env.PLATFORM_TOKEN != ''
+        with:
+          persist-credentials: false
+      # The token reaches git only through this URL rewrite, scoped to the one repository.
+      - name: git access to pragma.component-platform
+        if: env.PLATFORM_TOKEN != ''
+        run: |
+          git config --global \
+            "url.https://x-access-token:${PLATFORM_TOKEN}@github.com/razedproduction/pragma.component-platform.insteadOf" \
+            "https://github.com/razedproduction/pragma.component-platform"
+      - if: env.PLATFORM_TOKEN != ''
+        run: rustup show
+      - uses: Swatinem/rust-cache@v2
+        if: env.PLATFORM_TOKEN != ''
+        with:
+          workspaces: platform
+      - if: env.PLATFORM_TOKEN != ''
+        run: cargo clippy --manifest-path platform/Cargo.toml --workspace --all-targets --all-features --locked -- -D warnings
+      - if: env.PLATFORM_TOKEN != ''
+        run: cargo test --manifest-path platform/Cargo.toml --workspace --all-features --locked
+      - if: env.PLATFORM_TOKEN != ''
+        run: cargo doc --manifest-path platform/Cargo.toml --workspace --no-deps --all-features --locked
+      - name: MSRV (1.88)
+        if: env.PLATFORM_TOKEN != '' && runner.os == 'Linux'
+        run: |
+          rustup toolchain install 1.88 --profile minimal
+          cargo +1.88 test --manifest-path platform/Cargo.toml --workspace --all-features --all-targets --locked
+          cargo +1.88 test --manifest-path platform/Cargo.toml --workspace --all-features --doc --locked
+      - name: cargo-deny
+        if: env.PLATFORM_TOKEN != '' && runner.os == 'Linux'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - if: env.PLATFORM_TOKEN != '' && runner.os == 'Linux'
+        run: cargo deny --manifest-path platform/Cargo.toml --config deny.toml check
+      - uses: actions/setup-python@v5
+        if: env.PLATFORM_TOKEN != '' && runner.os == 'Linux'
+        with:
+          python-version: "3.12"
+      - name: audit (strict, both workspaces)
+        if: env.PLATFORM_TOKEN != '' && runner.os == 'Linux'
+        run: python tools/audit_workspace.py . --require-metadata --all-features
