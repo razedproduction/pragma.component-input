@@ -1,0 +1,13 @@
+/target
+**/*.rs.bk
+*.pdb
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Claude Code worktrees
+.claude/worktrees/
+/platform/target
