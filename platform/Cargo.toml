@@ -1,0 +1,49 @@
+# The platform bridge's own workspace (DECISIONS.md #9). pragma.component-platform is private and
+# unpublished: its crates come from git, pinned to a commit, and a workspace that names a git
+# dependency cannot even resolve without access to it. Keeping the bridge here lets the main
+# workspace build and test without a token; CI builds this one only when the read-only token
+# secret is present.
+
+[workspace]
+resolver = "3"
+members = ["pragma_input_platform"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+authors = ["razed <razed.production@yandex.ru>"]
+repository = "https://github.com/razedproduction/pragma.component-input"
+keywords = ["gamedev", "input", "keyboard", "mouse", "pragma"]
+categories = ["game-development"]
+
+[workspace.dependencies]
+pragma_input_core = { path = "../crates/pragma_input_core", version = "=0.1.0" }
+# pragma.component-platform M1 (branch claude/platform-m1, PR #2), pinned by commit as
+# pragma.engine pins its unpublished siblings (pragma.engine DECISIONS #10). deny.toml allows
+# exactly this git source.
+pragma_platform_core = { git = "https://github.com/razedproduction/pragma.component-platform", rev = "2f7a56fea52197079b082ec8a655214405d2f5aa" }
+pragma_platform_test = { git = "https://github.com/razedproduction/pragma.component-platform", rev = "2f7a56fea52197079b082ec8a655214405d2f5aa" }
+
+# Dev only.
+allocation-counter = "0.8.1"
+
+# The same lints as the main workspace (the audit compares the two tables).
+[workspace.lints.rust]
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "warn"
+dbg_macro = "deny"
+undocumented_unsafe_blocks = "deny"
+arithmetic_side_effects = "warn"
