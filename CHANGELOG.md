@@ -23,7 +23,7 @@ The editor slice (M1, DECISIONS #9–#14).
   pragma.component-platform pinned by git `rev`.
 - Tests: the state against a naive event-log oracle and replay determinism (proptest), no
   allocation per event, a scripted pragma_platform session, every platform key mapping.
-- `docs/architecture.md`; CI job for the platform bridge, gated on the `PRAGMA_PLATFORM_TOKEN`
+- `docs/architecture.md`; CI job for the platform bridge, gated on the `PRAGMA_READ_TOKEN`
   secret; the audit script checks `extra_workspaces`.
 
 ## [0.0.1] - 2026-12-10

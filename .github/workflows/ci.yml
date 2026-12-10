@@ -76,7 +76,7 @@ jobs:
 
   # The platform bridge (platform/ workspace): its git dependency on the private
   # pragma.component-platform resolves only with the read-only token secret
-  # PRAGMA_PLATFORM_TOKEN (DECISIONS #9). Without it (forks, a repository without the secret)
+  # PRAGMA_READ_TOKEN (DECISIONS #9). Without it (forks, a repository without the secret)
   # every step is skipped and the job passes with a notice.
   platform:
     name: platform bridge (${{ matrix.os }})
@@ -87,7 +87,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
-      PLATFORM_TOKEN: ${{ secrets.PRAGMA_PLATFORM_TOKEN }}
+      PLATFORM_TOKEN: ${{ secrets.PRAGMA_READ_TOKEN }}
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
     defaults:
       run:
@@ -95,7 +95,7 @@ jobs:
     steps:
       - name: no token, skipped
         if: env.PLATFORM_TOKEN == ''
-        run: echo "::notice::PRAGMA_PLATFORM_TOKEN is not set; the platform bridge is not built (DECISIONS #9)"
+        run: echo "::notice::PRAGMA_READ_TOKEN is not set; the platform bridge is not built (DECISIONS #9)"
       # No persisted GITHUB_TOKEN header: it would be sent to the other repository instead of
       # the token below.
       - uses: actions/checkout@v4

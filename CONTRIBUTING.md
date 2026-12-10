@@ -24,7 +24,7 @@ cargo deny --manifest-path platform/Cargo.toml --config deny.toml check
 python tools/audit_workspace.py . --require-metadata --all-features
 ```
 
-In CI that job runs only when the repository secret `PRAGMA_PLATFORM_TOKEN` (a fine-grained,
+In CI that job runs only when the repository secret `PRAGMA_READ_TOKEN` (a fine-grained,
 read-only "Contents" token for pragma.component-platform) is set.
 
 ## Module contract
