@@ -50,7 +50,7 @@ deny = [
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-# pragma.component-platform, private and unpublished: only the platform bridge's workspace uses it,
+# pragma.component-platform, unpublished (a public repository): only the platform bridge's workspace uses it,
 # pinned by `rev` (DECISIONS.md #9). The main workspace has no git source.
 allow-git = ["https://github.com/razedproduction/pragma.component-platform"]
 # The main workspace never sees the git source; that is expected, not a warning.

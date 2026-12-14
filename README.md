@@ -43,12 +43,10 @@ Tests and replays build `InputEvent`s by hand and call `input.apply(&event)`.
 
 ### The platform bridge
 
-pragma.component-platform is a private, unpublished repository, so `pragma_input_platform`
-lives in its own workspace, `platform/`, with a git dependency pinned by commit; the main
-workspace builds without access to it (DECISIONS #9). CI builds the bridge only when the
-repository secret `PRAGMA_READ_TOKEN` (a read-only token for pragma.component-platform) is
-set. Locally, with access through git: `CARGO_NET_GIT_FETCH_WITH_CLI=true cargo test
---manifest-path platform/Cargo.toml`.
+pragma.component-platform is not published yet, so `pragma_input_platform` lives in its own
+workspace, `platform/`, with a git dependency pinned by commit; the main workspace has no git
+source (DECISIONS #9). The repository is public: CI builds the bridge on every run, and locally
+`cargo test --manifest-path platform/Cargo.toml` needs no access setup (DECISIONS #15).
 
 ## Design
 

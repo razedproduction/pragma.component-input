@@ -1,8 +1,6 @@
-# The platform bridge's own workspace (DECISIONS.md #9). pragma.component-platform is private and
-# unpublished: its crates come from git, pinned to a commit, and a workspace that names a git
-# dependency cannot even resolve without access to it. Keeping the bridge here lets the main
-# workspace build and test without a token; CI builds this one only when the read-only token
-# secret is present.
+# The platform bridge's own workspace (DECISIONS.md #9, #15). pragma.component-platform is not
+# published yet: its crates come from git (a public repository), pinned to a commit. Keeping the
+# bridge here keeps the main workspace free of git sources, so it can be published on its own.
 
 [workspace]
 resolver = "3"
