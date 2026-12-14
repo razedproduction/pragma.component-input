@@ -12,10 +12,9 @@ python tools/audit_workspace.py .
 cargo deny check
 ```
 
-With access to the private pragma.component-platform, the platform bridge too (DECISIONS #9):
+The platform bridge too (DECISIONS #9, #15):
 
 ```bash
-export CARGO_NET_GIT_FETCH_WITH_CLI=true
 cargo fmt --all --manifest-path platform/Cargo.toml
 cargo clippy --manifest-path platform/Cargo.toml --workspace --all-targets -- -D warnings
 cargo test --manifest-path platform/Cargo.toml --workspace
@@ -23,9 +22,6 @@ cargo +1.88 test --manifest-path platform/Cargo.toml --workspace --all-targets
 cargo deny --manifest-path platform/Cargo.toml --config deny.toml check
 python tools/audit_workspace.py . --require-metadata --all-features
 ```
-
-In CI that job runs only when the repository secret `PRAGMA_READ_TOKEN` (a fine-grained,
-read-only "Contents" token for pragma.component-platform) is set.
 
 ## Module contract
 

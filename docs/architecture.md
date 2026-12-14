@@ -13,7 +13,7 @@ pragma_input_platform (L1) ──────────┐  pragma_input (L2) 
 ```
 
 The bridge has its own workspace because Cargo resolves every git dependency of a workspace,
-optional ones included; pragma.component-platform is private and unpublished (DECISIONS #9).
+optional ones included; pragma.component-platform is not published yet (DECISIONS #9, #15).
 
 ## The event model (DECISIONS #2, #3, #10)
 
