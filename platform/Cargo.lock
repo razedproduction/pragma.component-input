@@ -25,7 +25,7 @@ dependencies = [
 [[package]]
 name = "pragma_platform_core"
 version = "0.1.0"
-source = "git+https://github.com/razedproduction/pragma.component-platform?rev=6a4c6b821f2c21c9781f27d5e409bd55d6dd1d98#6a4c6b821f2c21c9781f27d5e409bd55d6dd1d98"
+source = "git+https://github.com/razedproduction/pragma.component-platform?rev=bde02f6a6fa9acf5a3eca5f51aeaecc04c982e20#bde02f6a6fa9acf5a3eca5f51aeaecc04c982e20"
 dependencies = [
  "raw-window-handle",
  "thiserror",
@@ -34,7 +34,7 @@ dependencies = [
 [[package]]
 name = "pragma_platform_test"
 version = "0.1.0"
-source = "git+https://github.com/razedproduction/pragma.component-platform?rev=6a4c6b821f2c21c9781f27d5e409bd55d6dd1d98#6a4c6b821f2c21c9781f27d5e409bd55d6dd1d98"
+source = "git+https://github.com/razedproduction/pragma.component-platform?rev=bde02f6a6fa9acf5a3eca5f51aeaecc04c982e20#bde02f6a6fa9acf5a3eca5f51aeaecc04c982e20"
 dependencies = [
  "pragma_platform_core",
 ]
