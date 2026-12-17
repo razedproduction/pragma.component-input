@@ -34,6 +34,12 @@ resources, recorded in `FrameInput`").
 
 ## M1 — Editor slice (0.1.0)
 
+#### E4 pin review (2026-12-17)
+
+Range `79c5581..HEAD` for this pin update. Pin both bridge dependencies to platform PR #4 (`bde02f6a6fa9acf5a3eca5f51aeaecc04c982e20`).
+No public API change in this update. Windows bridge fmt, tests, Clippy, docs, strict audit, deny and MSRV 1.88 tests passed.
+Linux and hosted CI pending. Recheck the revisions after upstream merges.
+
 Stages E0–E1 of the editor-first plan; depends on pragma.component-platform M1 (its event types).
 
 - [x] `InputEvent`: key (physical code, logical key, pressed, repeat), modifiers, mouse button,

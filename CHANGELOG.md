@@ -4,6 +4,10 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioni
 
 ## [Unreleased]
 
+### Changed
+
+- Pin both bridge dependencies to platform PR #4 (`bde02f6a6fa9acf5a3eca5f51aeaecc04c982e20`).
+
 ## [0.1.0] - 2026-12-10
 
 The editor slice (M1, DECISIONS #9–#14).
