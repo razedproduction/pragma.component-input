@@ -10,7 +10,7 @@ Legend: ✅ done · 🚧 in progress · 📋 planned
 | Milestone | Version | Essence | Status |
 |---|---|---|---|
 | M0 | 0.0.1 | Repository foundation and design | ✅ |
-| M1 | 0.1.0 | **Editor slice**: keyboard and mouse state from events, the platform conversion, shortcuts | ✅ (the engine-side check pending) |
+| M1 | 0.1.0 | **Editor slice**: keyboard and mouse state from events, the platform conversion, shortcuts | ✅ |
 | M2 | 0.2.0 | Gamepads: the backend decision, hot plug, standard layout, rumble | 📋 |
 | M3 | 0.3.0 | Action maps: typed actions, bindings as data, contexts, chords, deadzones, rebinding | 📋 |
 | M4 | 0.4.0 | Hardening: replay suite, fuzzing of binding files, soak with hot plug, semver | 📋 |
